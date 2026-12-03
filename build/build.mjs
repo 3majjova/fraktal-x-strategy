@@ -507,7 +507,7 @@ ${doBox([
     'Use no scrapers. They run on session cookies that X\'s Terms forbid.',
   ])}`;
   return shell('tools.html', body, {
-    lede: 'What to use, what to try and what to avoid for evidence, X data, audience research and scheduling. Prices are vendor list prices read on 2 December 2026, so recheck before paying.',
+    lede: 'What to use, what to try and what to avoid for evidence, X data, audience research and scheduling.',
   });
 }
 
