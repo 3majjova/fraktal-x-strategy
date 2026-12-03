@@ -89,11 +89,26 @@ export function tables(text) {
   return out;
 }
 
+// Inference text is cut from mid-sentence, so start it with a capital letter.
+export const capFirst = (t) => (/^`/.test(t) ? t : t.replace(/^([^A-Za-z0-9`]*)([a-z])/, (m, a, b) => a + b.toUpperCase()));
+
+// Drop a paragraph's first sentence when it repeats the heading just above it, word for word.
+export function dedupeHeadings(html) {
+  const norm = (x) => x.replace(/<[^>]+>/g, '').replace(/&#39;|&apos;/g, "'").replace(/\s+/g, ' ').trim().replace(/\.$/, '').toLowerCase();
+  return html.replace(/(<h([2-4])[^>]*>([\s\S]*?)<\/h\2>)((?:\s|<\/div>|<div class="prose">)*)<p>([\s\S]*?)<\/p>/g, (m, h, lvl, ht, gap, p) => {
+    const sm = p.match(/^([^<]*?\.)\s+([\s\S]*)$/);
+    if (!sm || norm(sm[1]) !== norm(ht)) return m;
+    dedupeHeadings.removed.push(sm[1]);
+    return `${h}${gap}<p>${sm[2]}</p>`;
+  });
+}
+dedupeHeadings.removed = [];
+
 // Paragraph with the report's "*Inference:*" split out into an "Our read" box.
 export function para(text, opts = {}) {
   const parts = text.split('*Inference:*');
   let html = parts[0].trim() ? `<p>${inline(parts[0].trim(), opts)}</p>` : '';
-  if (parts[1]) html += `<div class="ourread">${ourRead}<p>${inline(parts[1].trim(), opts)}</p></div>`;
+  if (parts[1]) html += `<div class="ourread">${ourRead}<p>${inline(capFirst(parts[1].trim()), opts)}</p></div>`;
   return html;
 }
 

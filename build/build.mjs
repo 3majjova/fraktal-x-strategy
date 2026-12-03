@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   esc, inline, section, intro, paragraphs, tables, para, table, blocks,
-  certBadge, verdictBadge, ourRead,
+  certBadge, verdictBadge, ourRead, capFirst, dedupeHeadings,
 } from './lib.mjs';
 import { weightsChart, bufferChart, bergerChart, pewChart, casesChart, reachDiagram } from './charts.mjs';
 
@@ -76,7 +76,7 @@ function shell(slug, body, { lede, description } = {}) {
       ${lede ? `<p class="lede">${lede}</p>` : ''}
       <div class="meta">Last updated ${UPDATED}</div>
     </header>
-    ${body}
+    ${dedupeHeadings(body)}
     ${pager}
     <footer class="foot"><span>Last updated ${UPDATED}. Built from the research report and the operating plan in <a href="${REPO}">the repository</a>.</span><span><a href="claims.html">All 51 claims</a> · <a href="sources.html">Sources</a></span></footer>
   </main>
@@ -209,7 +209,7 @@ ${legend}
 function pageHowX() {
   const ps = paragraphs(SEC_RANKER);
   const changes = [
-    ['20 Jan 2026', 'TechCrunch reports that X open-sourced its algorithm (listed in the report\'s press sources).'],
+    ['20 Jan 2026', '[TechCrunch](https://techcrunch.com/2026/01/20/x-open-sources-its-algorithm-while-facing-a-transparency-fine-and-grok-controversies/) reports that X open-sourced its algorithm. The report lists this article only in its sources.', 'Press headline only'],
     ['6 May 2026', 'X shuts down Communities. X said fewer than 0.4% of users used them, yet they produced 80% of spam reports, scams and malware (C26).'],
     ['10 Jul 2026', 'X starts testing a mutual-follow boost on the reply weight, at values of 5, 10, 15 and 20 (C7).'],
     ['13 Jul 2026', 'A boost of 20 rolls out (C7).'],
@@ -220,7 +220,7 @@ function pageHowX() {
     ['13 Oct 2026', 'Retrieval is trained to surface posts "people read all the way through" (C15).'],
     ['1 Dec 2026', 'Last sync of the published defaults from production: `2026-12-01T16:00:28Z`.'],
   ];
-  const tl = '<ol class="timeline">' + changes.map(([w, t]) => `<li><span class="when">${esc(w)}</span><span class="what">${inline(t)}</span></li>`).join('') + '</ol>';
+  const tl = '<ol class="timeline">' + changes.map(([w, t, label]) => `<li><span class="when">${esc(w)}</span><span class="what">${label ? `<span class="lbl">${esc(label)}</span> ` : ''}${inline(t)}</span></li>`).join('') + '</ol>';
   const absent = `<aside class="callout warn" aria-labelledby="absent-h"><h3 id="absent-h">Not in the code</h3>
 <p>Things X advice often assumes, which the researchers did not find in the 2026 code.</p>
 <ul class="absent">
@@ -381,7 +381,7 @@ function pageHypotheses() {
 <span class="badges">${verdictBadge(verdictShort(r[2]))}<span class="typefull">${esc(r[2])}</span> ${inline(r[3], { cert: true })}</span></summary>
 <div class="body">
 <h4>The evidence</h4><p>${inline(evid.trim())}</p>
-<div class="ourread">${ourRead}<p>${inline(inf.trim())}</p></div>
+<div class="ourread">${ourRead}<p>${inline(capFirst(inf.trim()))}</p></div>
 <h4>Evidence-backed version ${ourRead}</h4><p>${inline(r[4])}</p>
 <h4>Would change if</h4><p>${inline(change.trim())}</p>
 </div></details>`;
@@ -603,3 +603,4 @@ fs.copyFileSync(path.join(ROOT, 'src/favicon.svg'), path.join(OUT, 'assets/favic
 for (const f of fs.readdirSync(path.join(ROOT, 'src/fonts'))) fs.copyFileSync(path.join(ROOT, 'src/fonts', f), path.join(OUT, 'assets/fonts', f));
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 console.log('Built', Object.keys(pages).length, 'pages into docs/');
+console.log('Removed repeated heading sentences:', dedupeHeadings.removed);
