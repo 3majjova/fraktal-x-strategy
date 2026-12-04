@@ -7,7 +7,7 @@ import {
   esc, inline, section, intro, paragraphs, tables, para, table, blocks,
   certBadge, verdictBadge, ourRead, capFirst, dedupeHeadings,
 } from './lib.mjs';
-import { weightsChart, bufferChart, bergerChart, pewChart, casesChart, reachDiagram } from './charts.mjs';
+import { weightsChart, bufferChart, bergerChart, pewChart, casesChart, reachDiagram, resultsChart } from './charts.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'docs');
@@ -26,7 +26,7 @@ const PAGES = [
   { slug: 'x-rules.html', nav: 'X\'s rules and product facts', title: 'X\'s rules and product facts', card: 'Premium, reply ranking, limits, automation rules, links, the Following feed, Spaces, Communities, analytics.' },
   { slug: 'research.html', nav: 'What the research says', title: 'What the research says', card: 'Studies, vendor data and AI-tool launch cases, with charts and where the sources disagree.' },
   { slug: 'hypotheses.html', nav: 'Our hypotheses, tested', title: 'Our hypotheses, tested', card: 'Ten working hypotheses checked against the evidence. Five hold, four need rewriting, one is settled.' },
-  { slug: 'plan.html', nav: 'The operating plan', title: 'The operating plan', card: 'Set-up, the daily routine, reply and publishing rules, formats, Spaces and guardrails.' },
+  { slug: 'plan.html', nav: 'The operating plan', title: 'The operating plan', card: 'Who sees what you post, where each founder starts, the daily routine, the reply list, mistakes to avoid, Premium, the company account and Spaces.' },
   { slug: 'lukas-plan.html', nav: 'Luka\'s plan, reviewed', title: 'Luka\'s plan, reviewed', card: 'What to keep, change and add in Luka\'s 60-day launch plan.' },
   { slug: 'measurement.html', nav: 'Measurement and tests', title: 'Measurement and tests', card: 'The metrics, the three main tests and sixteen open questions with their decision rules.' },
   { slug: 'tools.html', nav: 'Tools', title: 'Tools', card: 'Evidence sources, X data, research sources and vendors, marked Use, Maybe or Avoid.' },
@@ -71,7 +71,7 @@ function shell(slug, body, { lede, description } = {}) {
   <details class="menu"><summary>Menu</summary><div class="drop"><nav aria-label="Site">${navList(slug)}</nav></div></details>
 </header>
 <div class="layout">
-  <aside class="side"><nav aria-label="Site">${navList(slug)}<a class="deck-side" href="deck/"><span class="n">▶</span><span>Deck</span></a></nav>
+  <aside class="side"><nav aria-label="Site">${navList(slug)}<a class="deck-side" href="deck/"><span class="n dot" aria-hidden="true"></span><span>Deck</span></a></nav>
     <div class="side-note">Every claim links to <a href="claims.html">its graded entry</a> and its source. Labels marked <span class="lbl">Our read</span> are our inference.</div>
   </aside>
   <main id="main">
@@ -141,6 +141,7 @@ const claimRange = (a, b, opts) => {
 const SEC_RANKER = section(report, 'Only original posts can reach strangers in X\'s 2026 ranker');
 const SEC_OUTSIDE = section(report, 'Outside data rewards utility and continuity, not outrage or volume');
 const SEC_LAUNCH = section(report, 'AI-tool launches spread through demos, numbers and how-to threads');
+const SEC_VIEWS = section(report, 'Views and results in six self-reported cases');
 const DISAGREE = tables(section(CLAIMS_SEC, 'Where the sources disagree'))[0];
 const THIN = paragraphs(section(CLAIMS_SEC, 'Thin evidence to avoid acting on alone'))[0];
 const SEC_HYP = section(report, 'Five hypotheses hold, four need rewriting, one is settled by code');
@@ -289,8 +290,8 @@ ${groups.map(([t, ids]) => `<h2>${esc(t)}</h2>${ids.map((n) => `<div class="clai
 <h2>Where official pages and other sources disagree</h2>
 ${table(sub, { label: 'Disagreements on rules and product facts', infCols: ['How this report treats it'] })}
 ${doBox([
-    'Get Premium in X\'s order: finish the profile, leave photo, name and handle alone for more than 3 days, verify a phone number, then subscribe at $8 a month on web (C18, C19).',
-    'Buy it for reply placement, higher daily limits and analytics. Expect no explicit feed boost from it (C10, C18, H1). {Updated 4 Dec 2026}',
+    'Nick, Luka and Bojan already have Premium. A new account follows X\'s order: finish the profile, leave photo, name and handle alone for more than 3 days, verify a phone number, then subscribe at $8 a month on web (C18, C19). {Updated 4 Dec 2026}',
+    'We use Premium for reply placement, longer posts, editing and analytics. X promises no feed reach for it, and the code has no explicit Premium weight (C10, C18, H1).',
     'Put the download link in the first reply or the profile, not the main post, until our test says otherwise (C23).',
     'Each founder writes in their own words. No pods, no shared copy, no automated likes, replies or follows (C22).',
     'Keep a private X List of reply targets. Communities are gone (C26).',
@@ -336,6 +337,10 @@ ${casesChart()}
 <h3>The counter-evidence</h3>
 ${para(l[1])}
 </div>
+<h2 id="views-vs-results">Views and results in six self-reported cases</h2>
+<div class="prose"><p>${inline(paragraphs(SEC_VIEWS)[0])}</p></div>
+${resultsChart()}
+${table(tables(SEC_VIEWS)[0], { label: 'Views and results, self-reported' })}
 <h2 id="claims">Claims C28 to C44: outside data and research</h2>
 ${claimRange(28, 44)}
 <h2>Claims C45 to C51: case studies and thin evidence</h2>
@@ -402,7 +407,7 @@ ${cards}
 <aside class="callout side" aria-labelledby="internal-h"><h3 id="internal-h"><span class="lbl">Internal example</span> Not evidence</h3>
 <p>${inline(internal.replace('**Internal example, not evidence.**', '').trim())}</p></aside>
 ${doBox([
-    'Subscribe every replying account to Premium, X lead first, for reply placement, limits and analytics (H1).',
+    'Keep Premium on every account that replies daily, for reply placement, limits and analytics (H1).',
     'Follow a small, validated, ICP-dense set; follow back followers who fit; never mass-follow (H2).',
     'Post every day and never have a dark week. Most daily actions are substantive replies, plus a few spaced originals (H3).',
     'Answer every substantive comment, ideally inside the post\'s first two hours (H4).',
@@ -418,11 +423,13 @@ ${doBox([
 
 // ---------- 6. Operating plan ----------
 function pagePlan() {
-  const names = ['The idea in one line', 'Who posts', 'Week 1 set-up (3 to 9 December)', 'The daily routine: 15 conscious minutes', 'What we post', 'Practitioner tactics (anecdotal)', 'Same-day news lane', 'Spaces playbook', 'Guardrails', 'Measurement', 'The 60 days'];
+  const names = ['The idea in one line', 'Who sees what you post', 'Who posts', 'Where each founder starts', 'Week 1 set-up (3 to 9 December)', 'The next 7 days', 'The daily routine: 15 focused minutes', 'The reply list', 'What we post', 'Practitioner tactics (anecdotal)', 'Seven mistakes that hurt our reach', 'What Premium gives and how we use it', 'The company account (our proposal)', 'Same-day news lane', 'Spaces playbook', 'How we find Spaces, and who does it', 'Guardrails', 'Measurement', 'The 60 days'];
   const ids = {
-    'The idea in one line': 'idea', 'Who posts': 'who-posts', 'Week 1 set-up (3 to 9 December)': 'week-1', 'The daily routine: 15 conscious minutes': 'daily-routine',
-    'What we post': 'what-we-post', 'Practitioner tactics (anecdotal)': 'practitioner-tactics', 'Same-day news lane': 'news-lane', 'Spaces playbook': 'spaces-playbook',
-    'Guardrails': 'guardrails', 'Measurement': 'measurement', 'The 60 days': 'the-60-days',
+    'The idea in one line': 'idea', 'Who sees what you post': 'who-sees-what-you-post', 'Who posts': 'who-posts', 'Where each founder starts': 'where-each-founder-starts',
+    'Week 1 set-up (3 to 9 December)': 'week-1', 'The next 7 days': 'next-7-days', 'The daily routine: 15 focused minutes': 'daily-routine', 'The reply list': 'reply-list',
+    'What we post': 'what-we-post', 'Practitioner tactics (anecdotal)': 'practitioner-tactics', 'Seven mistakes that hurt our reach': 'mistakes',
+    'What Premium gives and how we use it': 'premium', 'The company account (our proposal)': 'company-account', 'Same-day news lane': 'news-lane',
+    'Spaces playbook': 'spaces-playbook', 'How we find Spaces, and who does it': 'finding-spaces', 'Guardrails': 'guardrails', 'Measurement': 'measurement', 'The 60 days': 'the-60-days',
   };
   const titles = {
     'Week 1 set-up (3 to 9 December)': 'Week 1 set-up, 3 to 9 December',
@@ -433,13 +440,13 @@ function pagePlan() {
 <p class="prose">${inline('Window: Luka\'s 60 days, Tue 1 Dec 2026 to Fri 29 Jan 2027. Every rule points to a claim (C1 to C51) or a hypothesis (H1 to H10). Where a rule is our judgment rather than a finding, it says Our call.')}</p>
 ${body}
 ${doBox([
-    'Nick, Luka and Bojan: 15 conscious minutes a day. 1 original or quote in your own words, 3 to 5 thoughtful replies from the reply list, answer the comments on your posts (C3, C11, C30).',
+    'Nick, Luka and Bojan: 15 focused minutes a day. 1 original or quote in your own words, 3 to 5 thoughtful replies from the reply list, answer the comments on your posts (C3, C11, C30).',
     'Jovan: 8 to 12 substantive replies and 1 to 3 originals or quotes a day, spaced hours apart. Jovan and the company account carry the volume (C3, C9, C20).',
-    'Post originals 15:00–17:00 Belgrade (9–11 a.m. US Eastern) and stay around for the next 2 hours when you can (C5, C8, C32).',
+    'Post originals 15:00 to 17:00 Belgrade (9 to 11 a.m. US Eastern) and stay around for the next 2 hours when you can (C5, C8, C32).',
     'Keep the guardrails: own words, typed replies, no pods, no automation (C12, C13, C22).',
   ], 'Your own list, with ticks, is on <a href="checklists.html">Action checklists</a>.')}`;
   return shell('plan.html', out, {
-    lede: 'The set-up, the daily routine, the rules and the formats for Luka\'s 60 days. Each rule points to the claim behind it.',
+    lede: 'How X shows our posts, where each founder starts, and what we do every day and every week during Luka\'s 60 days. Each rule points to the claim behind it.',
   });
 }
 
@@ -551,7 +558,7 @@ function pageChecklists() {
     }
     return `<section class="who panel" data-checklist aria-labelledby="h-${key}"><div class="who-head"><h2 id="h-${key}">${esc(l.name)}</h2><span class="progress" aria-live="polite"></span></div>${html}<button type="button" class="btn btn--ember-outline" data-reset hidden>Clear ticks</button></section>`;
   }).join('\n');
-  const note = `<p class="prose"><span class="lbl upd">Updated 4 Dec 2026</span> The daily lists for Nick, Luka and Bojan now follow the 15-conscious-minutes routine; Jovan carries the reply volume. The reasons are on <a href="plan.html#daily-routine">The operating plan</a>.</p>`;
+  const note = `<p class="prose"><span class="lbl upd">Updated 4 Dec 2026</span> The daily lists for Nick, Luka and Bojan now follow the 15-focused-minutes routine; Jovan carries the reply volume. The reasons are on <a href="plan.html#daily-routine">The operating plan</a>.</p>`;
   return shell('checklists.html', note + body + `<p class="prose chart-note" style="margin-top:18px">Ticks are saved in this browser only. Nobody else sees them, and they stay empty in a private window. The full routine and its reasons are on <a href="plan.html">The operating plan</a>.</p>`, {
     lede: 'What each founder and the company account do this week, every day and every week. Tick items off as you go.',
   });
@@ -564,7 +571,7 @@ function pageClaims() {
 <nav class="badges" aria-label="Claim groups" style="margin:10px 0 4px">${CLAIM_GROUPS.map((g, i) => `<a class="btn" href="#g${i + 1}">${esc(g.title)}</a>`).join(' ')}</nav>
 ${CLAIM_GROUPS.map((g, i) => `<h2 id="g${i + 1}">${esc(g.title)}</h2><div class="claims">${g.rows.map((r) => claimCard(r[0], { anchor: true })).join('\n')}</div>`).join('\n')}`;
   return shell('claims.html', body, {
-    lede: 'Fifty-one claims, graded. The evidence is strong on how X\'s ranking works and thin on what it does for followers and downloads.',
+    lede: 'Each of the 51 claims below has a grade. The evidence is strong on how X\'s ranking works and thin on what it does for followers and downloads.',
   });
 }
 
@@ -595,10 +602,11 @@ ${concl.map((p) => `<p>${inline(p)}</p>`).join('')}
 <ul class="updates">
 <li><strong>4 Dec 2026.</strong> ${inline('H5 now holds (Medium): Jovan clarified that "emotional" meant why people read, what they are living through now, not emotional tone (H5).')}</li>
 <li><strong>4 Dec 2026.</strong> ${inline('Premium and account age: X\'s post-embedding renderer writes the author\'s tier, bio, follower and following counts and join date into what the content model reads. "No Premium term" is now "no explicit Premium weight", and "no account-age logic" is now "no explicit account-age rule" (C10, C14, H1, H10).')}</li>
-<li><strong>4 Dec 2026.</strong> ${inline('The daily routine is now 15 conscious minutes for Nick, Luka and Bojan, with Jovan and the company account carrying the volume, plus the Belgrade posting window. Checklists updated to match.')}</li>
+<li><strong>4 Dec 2026.</strong> ${inline('The daily routine is now 15 focused minutes for Nick, Luka and Bojan, with Jovan and the company account carrying the volume, plus the Belgrade posting window. Checklists updated to match.')}</li>
 <li><strong>4 Dec 2026.</strong> ${inline('New: practitioner tactics in the operating plan, labelled anecdotal (Rob Hallam, Dickie Bush, via Luka\'s research).')}</li>
 <li><strong>4 Dec 2026.</strong> ${inline('New tool: SuperX, verdict Maybe.')}</li>
 <li><strong>4 Dec 2026.</strong> The presentation deck is at <a href="deck/">deck/</a>.</li>
+<li><strong>4 Dec 2026.</strong> ${inline('From Jovan\'s slide review: the operating plan now explains who sees each kind of post, where each founder starts, the next 7 days, the reply list, sequences, seven mistakes, what Premium gives, the company account proposal and how we find Spaces. The research page adds six self-reported cases comparing views with results.')}</li>
 </ul>
 <h2>Sources</h2>
 <p>${inline(srcIntro)}</p>

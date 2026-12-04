@@ -49,6 +49,19 @@ In every AI-tool case the researchers could document (Lovable, Cursor, Bolt.new,
 
 The counter-evidence matters as much. Company accounts, not founders, launched Bolt.new, Devin and Manus ([Bolt.new](https://x.com/i/status/1841873251313844631); [Devin](https://x.com/i/status/1767548763134964000); [Manus](https://x.com/i/status/1897294098945728752)); Treg's 43,535-follower founder audience did not rescue a weak first framing; Treg's 2.88-million-view People API film drew more quote posts than reposts, most calling it doxxing (Luka's reading); Lovable failed to launch twice before it worked; and HeyClicky's founder says 70% of visitors came from Instagram, a figure Luka's page reports without a source ([Luka's HeyClicky teardown](https://fraktal-launch.pages.dev/teardowns/heyclicky/)). Founders credit word of mouth for sustained growth: Lovable's Anton Osika described growth "almost only through organic word of mouth" ([transcript](https://raw.githubusercontent.com/mpnikhil/lenny-rag-mcp/HEAD/transcripts/Anton%20Osika.txt)), and **no case publishes how many X views became sign-ups or downloads**. Lovable's head of growth adds the warning most relevant to an AI company: "you cannot just have ChatGPT write your copy and post it, you need to show personality" ([Elena Verna](https://raw.githubusercontent.com/mpnikhil/lenny-rag-mcp/HEAD/transcripts/Elena%20Verna%204.0.txt)). *Inference:* lead with a working demo and a named reference point, follow with usage milestones and how-I-use-it walk-throughs, and treat "a founder posts it" as a sensible default rather than the cause of reach.
 
+## Views and results in six self-reported cases
+
+{Updated 4 Dec 2026} Self-reported, we couldn't verify them. Six founders' own reports compare a post's views with what it brought in. The posts that reached people with the problem did far better than the viral ones. The results differ in kind (customers, sign-ups, waitlist), and none measures downloads. No case study in our research measures X views against downloads (C45). Results per 10,000 views is our arithmetic on their numbers.
+
+| Post | Views | Result | Results per 10,000 views | Source |
+|---|---|---|---|---|
+| An investor shared a screenshot of a landing page | 4.5M | 1 paying subscriber | 0.002 | [Indie Hackers: 4.5M views, 1 subscriber](https://www.indiehackers.com/post/an-investor-screenshotted-my-landing-page-and-it-did-4-5m-views-it-only-netter-me-1-paying-subscriber-3e174304d8) |
+| A football meme (Rob Hallam, SuperX) | 7.4M | 1 customer | 0.001 | Rob Hallam, as relayed in Luka's research: [Starter Story interview](https://www.youtube.com/watch?v=VYT-ip21P08), [90-day plan interview](https://www.youtube.com/watch?v=F6yp_7a_R7w) |
+| A month-one build update | 40K | 4 waitlist sign-ups | 1 | [Indie Hackers: 40k views, 4 sign-ups](https://www.indiehackers.com/post/month-1-update-40k-views-4-waitlist-signups-and-what-im-doing-about-that-gap-cf7ecbc7f0) |
+| A product demo (Rob Hallam, SuperX) | 32K | 26 sign-ups | 8 | Rob Hallam, as above |
+| A feature announcement (Rob Hallam, SuperX) | 17K | about 20 customers | 12 | Rob Hallam, as above |
+| A post about an AI dev tool, before it existed | 250K | 750 sign-ups | 30 | [Indie Hackers: 250K views, 750 sign-ups](https://www.indiehackers.com/post/a-tweet-about-my-ai-dev-tool-hit-250k-views-i-didnt-even-have-a-product-yet-6e259bad5c) |
+
 ## Fifty-one claims graded: strong on mechanics, thin on outcomes
 
 Claims are numbered so the hypotheses and plan review can point to them. The "Implication" column is inference throughout.
@@ -504,6 +517,7 @@ Line anchors on `github.com/xai-org/x-algorithm/blob/main/...` point at the 2 De
 
 ### Practitioner playbooks and tools (added 4 Dec 2026, anecdotal)
 
+- Indie Hackers, views and results: https://www.indiehackers.com/post/an-investor-screenshotted-my-landing-page-and-it-did-4-5m-views-it-only-netter-me-1-paying-subscriber-3e174304d8 ; https://www.indiehackers.com/post/month-1-update-40k-views-4-waitlist-signups-and-what-im-doing-about-that-gap-cf7ecbc7f0 ; https://www.indiehackers.com/post/a-tweet-about-my-ai-dev-tool-hit-250k-views-i-didnt-even-have-a-product-yet-6e259bad5c
 - Rob Hallam on Starter Story: https://www.youtube.com/watch?v=VYT-ip21P08
 - Rob Hallam's 90-day plan interview: https://www.youtube.com/watch?v=F6yp_7a_R7w
 - Rob Hallam, How to actually grow on X: https://robhallam.beehiiv.com/p/how-to-actually-grow-on-x

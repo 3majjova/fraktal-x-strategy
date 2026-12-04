@@ -263,3 +263,29 @@ ${caption({
   })}
 </figure>`;
 }
+
+// ---- Views and results, six self-reported cases (C45), log scale ----
+export function resultsChart() {
+  const data = [
+    ['Investor screenshot of a landing page, 4.5M views', 1 / 4.5e6 * 1e4, '0.002'],
+    ['Football meme, 7.4M views', 1 / 7.4e6 * 1e4, '0.001'],
+    ['Month-one build update, 40K views', 4 / 4e4 * 1e4, '1'],
+    ['Product demo, 32K views', 26 / 3.2e4 * 1e4, '8'],
+    ['Feature announcement, 17K views', 20 / 1.7e4 * 1e4, '12'],
+    ['AI dev tool post before it existed, 250K views', 750 / 2.5e5 * 1e4, '30'],
+  ];
+  const pos = (v) => ((Math.log10(v) + 3) / 5) * 100;
+  const rows = data.map(([l, v, t]) => barRow(l, pos(v), 100, { valText: t, aria: t + ' per 10,000 views' })).join('');
+  const ticks = [0.001, 0.01, 0.1, 1, 10, 100].map((v) => ({ v: pos(v), label: String(v) }));
+  return `<figure aria-labelledby="fig-results">
+<h4 id="fig-results">Results per 10,000 views</h4>
+<div class="sub">Log scale: each step is ten times the last. Results are customers, sign-ups or waitlist sign-ups, as each founder reported them.</div>
+<div class="chart">${rows}${axis(ticks, 100)}</div>
+${caption({
+    claims: ['C45'],
+    cert: certBadge('Low'),
+    text: 'Self-reported, we couldn\'t verify them. No case study in our research measures X views against downloads.',
+    source: 'Indie Hackers posts and Rob Hallam\'s interviews, listed in the table below',
+  })}
+</figure>`;
+}

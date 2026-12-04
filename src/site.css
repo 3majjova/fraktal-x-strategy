@@ -368,3 +368,4 @@ figcaption .src{display:block;margin-top:6px;color:var(--ink-muted)}
 .lbl.upd{color:var(--ember-hot);background:var(--ember-soft);border-color:var(--ember-border)}
 .updates{padding-left:20px}
 .updates li{margin:8px 0}
+.deck-side .n.dot::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ember-bright);box-shadow:0 0 8px rgba(249,115,22,.6)}
