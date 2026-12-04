@@ -11,7 +11,10 @@ import { weightsChart, bufferChart, bergerChart, pewChart, casesChart, reachDiag
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'docs');
-const UPDATED = '3 Dec 2026';
+const UPDATED = '3 Dec 2026'; // pages not touched on 4 Dec
+// Pages changed in the 4 Dec 2026 pass show that date instead.
+const UPDATED_4DEC = new Set(['index.html', 'how-x-works.html', 'x-rules.html', 'research.html', 'hypotheses.html', 'plan.html', 'lukas-plan.html', 'tools.html', 'checklists.html', 'claims.html', 'sources.html']);
+const updatedFor = (slug) => (UPDATED_4DEC.has(slug) ? '4 Dec 2026' : UPDATED);
 const REPO = 'https://github.com/3majjova/fraktal-x-strategy';
 const report = fs.readFileSync(path.join(ROOT, 'content/report.md'), 'utf8');
 const plan = fs.readFileSync(path.join(ROOT, 'content/operating-plan.md'), 'utf8');
@@ -22,7 +25,7 @@ const PAGES = [
   { slug: 'how-x-works.html', nav: 'How X works in 2026', title: 'How X works in 2026', card: 'What X\'s published 2026 ranking code does to a post: who sees it, for how long, and what counts against it.' },
   { slug: 'x-rules.html', nav: 'X\'s rules and product facts', title: 'X\'s rules and product facts', card: 'Premium, reply ranking, limits, automation rules, links, the Following feed, Spaces, Communities, analytics.' },
   { slug: 'research.html', nav: 'What the research says', title: 'What the research says', card: 'Studies, vendor data and AI-tool launch cases, with charts and where the sources disagree.' },
-  { slug: 'hypotheses.html', nav: 'Our hypotheses, tested', title: 'Our hypotheses, tested', card: 'Ten working hypotheses checked against the evidence. Four hold, five need rewriting, one is settled.' },
+  { slug: 'hypotheses.html', nav: 'Our hypotheses, tested', title: 'Our hypotheses, tested', card: 'Ten working hypotheses checked against the evidence. Five hold, four need rewriting, one is settled.' },
   { slug: 'plan.html', nav: 'The operating plan', title: 'The operating plan', card: 'Set-up, the daily routine, reply and publishing rules, formats, Spaces and guardrails.' },
   { slug: 'lukas-plan.html', nav: 'Luka\'s plan, reviewed', title: 'Luka\'s plan, reviewed', card: 'What to keep, change and add in Luka\'s 60-day launch plan.' },
   { slug: 'measurement.html', nav: 'Measurement and tests', title: 'Measurement and tests', card: 'The metrics, the three main tests and sixteen open questions with their decision rules.' },
@@ -45,6 +48,7 @@ function shell(slug, body, { lede, description } = {}) {
   const prev = PAGES[idx - 1];
   const next = PAGES[idx + 1];
   const title = slug === 'index.html' ? 'Fraktal on X: the strategy' : `${page.title} · Fraktal on X`;
+  const UPD = updatedFor(slug);
   const pager = `<nav class="pager" aria-label="Previous and next page">${prev ? `<a class="prev" href="${prev.slug}"><small>Previous</small>${esc(prev.nav)}</a>` : ''}${next ? `<a class="next" href="${next.slug}"><small>Next</small>${esc(next.nav)}</a>` : ''}</nav>`;
   return `<!doctype html>
 <html lang="en">
@@ -63,7 +67,7 @@ function shell(slug, body, { lede, description } = {}) {
 <header class="top">
   <a class="brand" href="index.html"><img src="${LOGO}" alt="" width="26" height="26"><span>Fraktal on X</span></a>
   <a class="decklink" href="deck/">Deck</a>
-  <span class="stamp">Last updated ${UPDATED}</span>
+  <span class="stamp">Last updated ${UPD}</span>
   <details class="menu"><summary>Menu</summary><div class="drop"><nav aria-label="Site">${navList(slug)}</nav></div></details>
 </header>
 <div class="layout">
@@ -75,11 +79,11 @@ function shell(slug, body, { lede, description } = {}) {
       <div class="eyebrow">${String(idx + 1).padStart(2, '0')} / ${PAGES.length}</div>
       <h1>${esc(slug === 'index.html' ? 'Fraktal on X' : page.title)}</h1>
       ${lede ? `<p class="lede">${lede}</p>` : ''}
-      <div class="meta">Last updated ${UPDATED}</div>
+      <div class="meta">Last updated ${UPD}</div>
     </header>
     ${dedupeHeadings(body)}
     ${pager}
-    <footer class="foot"><span>Last updated ${UPDATED}. Built from the research report and the operating plan in <a href="${REPO}">the repository</a>.</span><span><a href="claims.html">All 51 claims</a> · <a href="sources.html">Sources</a></span></footer>
+    <footer class="foot"><span>Last updated ${UPD}. Built from the research report and the operating plan in <a href="${REPO}">the repository</a>.</span><span><a href="claims.html">All 51 claims</a> · <a href="sources.html">Sources</a></span></footer>
   </main>
 </div>
 <script src="assets/site.js" defer></script>
@@ -139,7 +143,7 @@ const SEC_OUTSIDE = section(report, 'Outside data rewards utility and continuity
 const SEC_LAUNCH = section(report, 'AI-tool launches spread through demos, numbers and how-to threads');
 const DISAGREE = tables(section(CLAIMS_SEC, 'Where the sources disagree'))[0];
 const THIN = paragraphs(section(CLAIMS_SEC, 'Thin evidence to avoid acting on alone'))[0];
-const SEC_HYP = section(report, 'Four hypotheses hold, five need rewriting, one is settled by code');
+const SEC_HYP = section(report, 'Five hypotheses hold, four need rewriting, one is settled by code');
 const SEC_LUKA = section(report, 'Luka\'s plan survives with new metrics, a daily original and guardrails');
 const SEC_TOOLS = section(report, 'Use X\'s repository and API; avoid scrapers and stale guides');
 const SEC_OPEN = section(report, 'Sixteen open questions, and the tests that settle them by 29 January');
@@ -225,11 +229,12 @@ function pageHowX() {
   const absent = `<aside class="callout warn" aria-labelledby="absent-h"><h3 id="absent-h">Not in the code</h3>
 <p>Things X advice often assumes, which the researchers did not find in the 2026 code.</p>
 <ul class="absent">
-<li><span>${inline('No Premium or verification term in the ranking files read. One search output was truncated, so a targeted re-check is pending (C10).')}</span></li>
+<li><span>${inline('No explicit Premium weight or verification term in the ranking files read. One search output was truncated, so a targeted re-check is pending (C10).')}</span></li>
 <li><span>${inline('No Spaces term.')}</span></li>
 <li><span>${inline('No link-penalty parameter. Opening a link carries a small positive weight of 0.2 (C23).')}</span></li>
 <li><span>${inline('No video bonus. Every video-specific head is weighted zero (C1).')}</span></li>
-<li><span>${inline('No author account-age logic. The only age rule hides accounts younger than 72 hours from non-followers\' notifications, and only for people who switched that filter on (C14).')}</span></li>
+<li><span>${inline('No explicit account-age rule. The only age rule hides accounts younger than 72 hours from non-followers\' notifications, and only for people who switched that filter on (C14).')}</span></li>
+<li><span>${inline('{Updated 4 Dec 2026} But the model does see the author. X\'s post-embedding renderer for recommendation ([grox/flows/mm_emb/renderer_v82.py](https://github.com/xai-org/x-algorithm/blob/main/grox/flows/mm_emb/renderer_v82.py)) writes the author\'s verification and subscription tier, bio, follower and following counts and join date into what the model reads. There is no explicit weight or rule, but a learned effect can\'t be ruled out (C10, C14).')}</span></li>
 </ul></aside>`;
   const body = `
 <div class="prose">
@@ -285,7 +290,7 @@ ${groups.map(([t, ids]) => `<h2>${esc(t)}</h2>${ids.map((n) => `<div class="clai
 ${table(sub, { label: 'Disagreements on rules and product facts', infCols: ['How this report treats it'] })}
 ${doBox([
     'Get Premium in X\'s order: finish the profile, leave photo, name and handle alone for more than 3 days, verify a phone number, then subscribe at $8 a month on web (C18, C19).',
-    'Buy it for reply placement, higher daily limits and analytics. Expect no feed reach from it (C10, C18, H1).',
+    'Buy it for reply placement, higher daily limits and analytics. Expect no explicit feed boost from it (C10, C18, H1). {Updated 4 Dec 2026}',
     'Put the download link in the first reply or the profile, not the main post, until our test says otherwise (C23).',
     'Each founder writes in their own words. No pods, no shared copy, no automated likes, replies or follows (C22).',
     'Keep a private X List of reply targets. Communities are gone (C26).',
@@ -389,7 +394,7 @@ function pageHypotheses() {
   }).join('\n');
   const internal = ps.find((p) => p.startsWith('**Internal example, not evidence.**'));
   const body = `
-<h2>Four hypotheses hold, five need rewriting, one is settled by code</h2>
+<h2>Five hypotheses hold, four need rewriting, one is settled by code</h2>
 ${summaryTable}
 <h2>Each hypothesis in detail</h2>
 <p class="prose">Open a card for the evidence, our reading of it, the version the evidence supports, and what would change the verdict.</p>
@@ -401,31 +406,36 @@ ${doBox([
     'Follow a small, validated, ICP-dense set; follow back followers who fit; never mass-follow (H2).',
     'Post every day and never have a dark week. Most daily actions are substantive replies, plus a few spaced originals (H3).',
     'Answer every substantive comment, ideally inside the post\'s first two hours (H4).',
-    'Write long posts and threads only when they carry specific, useful detail or a striking demo (H5).',
+    'Write long posts and threads about what readers are living through right now: timely, specific and useful (H5).',
     'Speak in other people\'s Spaces now. Host once an ICP guest with an audience is booked (H8).',
     'Plan the backbone weeks ahead and keep a same-day lane for Claude, ChatGPT and Codex news (H9).',
     'Start a new English account unless the dormant one already has an English, AI- or tech-adjacent following (H10).',
   ])}`;
   return shell('hypotheses.html', body, {
-    lede: 'The X lead started with ten working hypotheses. Four hold, five need rewriting, and X\'s code settles the tenth: account age is not a ranking input.',
+    lede: 'The X lead started with ten working hypotheses. Five hold, four need rewriting, and X\'s code settles the tenth: there is no explicit account-age rule.',
   });
 }
 
 // ---------- 6. Operating plan ----------
 function pagePlan() {
-  const names = ['The idea in one line', 'Who posts', 'Week 1 set-up (3 to 9 December)', 'Every day, every founder', 'What we post', 'Same-day news lane', 'Spaces playbook', 'Guardrails', 'Measurement', 'The 60 days'];
+  const names = ['The idea in one line', 'Who posts', 'Week 1 set-up (3 to 9 December)', 'The daily routine: 15 conscious minutes', 'What we post', 'Practitioner tactics (anecdotal)', 'Same-day news lane', 'Spaces playbook', 'Guardrails', 'Measurement', 'The 60 days'];
+  const ids = {
+    'The idea in one line': 'idea', 'Who posts': 'who-posts', 'Week 1 set-up (3 to 9 December)': 'week-1', 'The daily routine: 15 conscious minutes': 'daily-routine',
+    'What we post': 'what-we-post', 'Practitioner tactics (anecdotal)': 'practitioner-tactics', 'Same-day news lane': 'news-lane', 'Spaces playbook': 'spaces-playbook',
+    'Guardrails': 'guardrails', 'Measurement': 'measurement', 'The 60 days': 'the-60-days',
+  };
   const titles = {
     'Week 1 set-up (3 to 9 December)': 'Week 1 set-up, 3 to 9 December',
   };
-  const body = names.map((n) => `<h2>${esc(titles[n] || n)}</h2><div class="prose">${blocks(section(plan, n), { tableLabel: n })}</div>`).join('\n')
+  const body = names.map((n) => `<h2 id="${ids[n]}">${esc(titles[n] || n)}</h2><div class="prose">${blocks(section(plan, n), { tableLabel: n })}</div>`).join('\n')
     .replace(/<div class="prose">(<div class="table-wrap)/g, '<div>$1');
   const out = `
 <p class="prose">${inline('Window: Luka\'s 60 days, Tue 1 Dec 2026 to Fri 29 Jan 2027. Every rule points to a claim (C1 to C51) or a hypothesis (H1 to H10). Where a rule is our judgment rather than a finding, it says Our call.')}</p>
 ${body}
 ${doBox([
-    '8 to 12 substantive replies a day under posts from the reply list (C3, C20).',
-    '1 to 3 original posts or quote posts a day, at least 1, spaced hours apart (C3, C4, C9).',
-    'Answer every substantive comment on your own posts inside the first 2 hours (C5, C8, C32).',
+    'Nick, Luka and Bojan: 15 conscious minutes a day. 1 original or quote in your own words, 3 to 5 thoughtful replies from the reply list, answer the comments on your posts (C3, C11, C30).',
+    'Jovan: 8 to 12 substantive replies and 1 to 3 originals or quotes a day, spaced hours apart. Jovan and the company account carry the volume (C3, C9, C20).',
+    'Post originals 15:00–17:00 Belgrade (9–11 a.m. US Eastern) and stay around for the next 2 hours when you can (C5, C8, C32).',
     'Keep the guardrails: own words, typed replies, no pods, no automation (C12, C13, C22).',
   ], 'Your own list, with ticks, is on <a href="checklists.html">Action checklists</a>.')}`;
   return shell('plan.html', out, {
@@ -541,7 +551,8 @@ function pageChecklists() {
     }
     return `<section class="who panel" data-checklist aria-labelledby="h-${key}"><div class="who-head"><h2 id="h-${key}">${esc(l.name)}</h2><span class="progress" aria-live="polite"></span></div>${html}<button type="button" class="btn btn--ember-outline" data-reset hidden>Clear ticks</button></section>`;
   }).join('\n');
-  return shell('checklists.html', body + `<p class="prose chart-note" style="margin-top:18px">Ticks are saved in this browser only. Nobody else sees them, and they stay empty in a private window. The full routine and its reasons are on <a href="plan.html">The operating plan</a>.</p>`, {
+  const note = `<p class="prose"><span class="lbl upd">Updated 4 Dec 2026</span> The daily lists for Nick, Luka and Bojan now follow the 15-conscious-minutes routine; Jovan carries the reply volume. The reasons are on <a href="plan.html#daily-routine">The operating plan</a>.</p>`;
+  return shell('checklists.html', note + body + `<p class="prose chart-note" style="margin-top:18px">Ticks are saved in this browser only. Nobody else sees them, and they stay empty in a private window. The full routine and its reasons are on <a href="plan.html">The operating plan</a>.</p>`, {
     lede: 'What each founder and the company account do this week, every day and every week. Tick items off as you go.',
   });
 }
@@ -580,6 +591,15 @@ function pageSources() {
 <p>${inline(grading)}</p>
 <h2>Conclusion</h2>
 ${concl.map((p) => `<p>${inline(p)}</p>`).join('')}
+<h2 id="updates">Updates</h2>
+<ul class="updates">
+<li><strong>4 Dec 2026.</strong> ${inline('H5 now holds (Medium): Jovan clarified that "emotional" meant why people read, what they are living through now, not emotional tone (H5).')}</li>
+<li><strong>4 Dec 2026.</strong> ${inline('Premium and account age: X\'s post-embedding renderer writes the author\'s tier, bio, follower and following counts and join date into what the content model reads. "No Premium term" is now "no explicit Premium weight", and "no account-age logic" is now "no explicit account-age rule" (C10, C14, H1, H10).')}</li>
+<li><strong>4 Dec 2026.</strong> ${inline('The daily routine is now 15 conscious minutes for Nick, Luka and Bojan, with Jovan and the company account carrying the volume, plus the Belgrade posting window. Checklists updated to match.')}</li>
+<li><strong>4 Dec 2026.</strong> ${inline('New: practitioner tactics in the operating plan, labelled anecdotal (Rob Hallam, Dickie Bush, via Luka\'s research).')}</li>
+<li><strong>4 Dec 2026.</strong> ${inline('New tool: SuperX, verdict Maybe.')}</li>
+<li><strong>4 Dec 2026.</strong> The presentation deck is at <a href="deck/">deck/</a>.</li>
+</ul>
 <h2>Sources</h2>
 <p>${inline(srcIntro)}</p>
 </div>

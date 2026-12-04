@@ -75,7 +75,7 @@ export function bufferChart() {
 ${caption({
     claims: ['C28'],
     cert: certBadge('High') + ' <span class="typefull">descriptive;</span> ' + certBadge('Low') + ' <span class="typefull">causal</span>',
-    text: 'Buffer\'s own data scientist flags that Premium accounts may simply have more followers, and the data covers only posts scheduled through Buffer, not replies typed in the app. The 2026 ranking code has no Premium term (C10).',
+    text: 'Buffer\'s own data scientist flags that Premium accounts may simply have more followers, and the data covers only posts scheduled through Buffer, not replies typed in the app. The 2026 ranking code has no explicit Premium weight (C10). {Updated 4 Dec 2026}',
     source: '[Buffer](https://buffer.com/resources/x-premium-review/); [Winternheimer](https://symphonious-shortbread-cd2770.netlify.app/posts/x-premium-engagement/)',
   })}
 </figure>`;

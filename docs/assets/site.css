@@ -364,3 +364,7 @@ figcaption .cap-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margi
 .stat .num{font-size:34px;font-weight:650;letter-spacing:-.02em;color:var(--ember-peach);line-height:1.1}
 .stat .cap{font-size:14px;color:var(--ink-secondary);margin-top:4px}
 figcaption .src{display:block;margin-top:6px;color:var(--ink-muted)}
+/* 4 Dec 2026 update markers */
+.lbl.upd{color:var(--ember-hot);background:var(--ember-soft);border-color:var(--ember-border)}
+.updates{padding-left:20px}
+.updates li{margin:8px 0}

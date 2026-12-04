@@ -44,6 +44,7 @@ export function inline(src, opts = {}) {
       return keep(verdictBadge(W));
     });
   }
+  s = s.replace(/\{Updated (\d{1,2} [A-Z][a-z]{2} \d{4})\}/g, (m, d) => keep(`<span class="lbl upd">Updated ${d}</span>`));
   s = esc(s);
   s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   s = s.replace(/(^|[^*\w])\*(?!\s)(.+?)\*(?!\w)/g, '$1<em>$2</em>');

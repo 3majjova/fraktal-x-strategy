@@ -15,7 +15,7 @@
 <header class="top">
   <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="26" height="26"><span>Fraktal on X</span></a>
   <a class="decklink" href="deck/">Deck</a>
-  <span class="stamp">Last updated 3 Dec 2026</span>
+  <span class="stamp">Last updated 4 Dec 2026</span>
   <details class="menu"><summary>Menu</summary><div class="drop"><nav aria-label="Site"><ul class="navlist"><li><a href="index.html"><span class="n">01</span><span>Overview</span></a></li><li><a href="how-x-works.html"><span class="n">02</span><span>How X works in 2026</span></a></li><li><a href="x-rules.html"><span class="n">03</span><span>X's rules and product facts</span></a></li><li><a href="research.html"><span class="n">04</span><span>What the research says</span></a></li><li><a href="hypotheses.html"><span class="n">05</span><span>Our hypotheses, tested</span></a></li><li><a href="plan.html"><span class="n">06</span><span>The operating plan</span></a></li><li><a href="lukas-plan.html"><span class="n">07</span><span>Luka's plan, reviewed</span></a></li><li><a href="measurement.html"><span class="n">08</span><span>Measurement and tests</span></a></li><li><a href="tools.html"><span class="n">09</span><span>Tools</span></a></li><li><a href="checklists.html"><span class="n">10</span><span>Action checklists</span></a></li><li><a href="claims.html" aria-current="page"><span class="n">11</span><span>All 51 claims</span></a></li><li><a href="sources.html"><span class="n">12</span><span>Sources and method</span></a></li></ul></nav></div></details>
 </header>
 <div class="layout">
@@ -27,7 +27,7 @@
       <div class="eyebrow">11 / 12</div>
       <h1>All 51 claims</h1>
       <p class="lede">Fifty-one claims, graded. The evidence is strong on how X's ranking works and thin on what it does for followers and downloads.</p>
-      <div class="meta">Last updated 3 Dec 2026</div>
+      <div class="meta">Last updated 4 Dec 2026</div>
     </header>
     
 <p class="prose">Each claim carries a source type, a strength (Strong, Moderate or Weak) and a certainty for the claim exactly as worded. The last line of each card is our reading of what the claim means for Fraktal; the report marks that column as inference throughout.</p>
@@ -115,11 +115,11 @@
 </dl></article>
 <article class="claim" id="C10">
 <div class="head"><a class="id" href="claims.html#C10">C10</a><span class="t">Code</span></div>
-<p class="stmt">No Premium or verification term in the For You ranking code read (param.rs in full; 31 value-model heads). Premium seeds <code>user-cred-v2</code>, a PageRank used by spam and visibility systems, not by ranking. A targeted re-check is pending.</p>
+<p class="stmt">No explicit Premium weight or verification term in the For You ranking code read (param.rs in full; 31 value-model heads). Premium seeds <code>user-cred-v2</code>, a PageRank used by spam and visibility systems, not by ranking. A targeted re-check is pending. <span class="lbl upd">Updated 4 Dec 2026</span> X's post-embedding renderer for recommendation (<a class="ext" href="https://github.com/xai-org/x-algorithm/blob/main/grox/flows/mm_emb/renderer_v82.py" rel="noopener">renderer_v82.py</a>) writes the author's verification and subscription tier, bio, follower and following counts and join date into what the model reads. There is no explicit weight or rule, but a learned effect can't be ruled out.</p>
 <dl>
-<dt>Source</dt><dd><a class="ext" href="https://github.com/xai-org/x-algorithm/blob/main/xai-value-model/scoring.rs#L154-L270" rel="noopener">scoring.rs</a>; <a class="ext" href="https://github.com/xai-org/x-algorithm/blob/main/user-cred-v2/UserCredV2App.scala" rel="noopener">UserCredV2App.scala</a>; <a class="ext" href="https://github.com/xai-org/x-algorithm/blob/main/user-cred-v2/ValidUserInfo.scala" rel="noopener">ValidUserInfo.scala</a></dd>
+<dt>Source</dt><dd><a class="ext" href="https://github.com/xai-org/x-algorithm/blob/main/xai-value-model/scoring.rs#L154-L270" rel="noopener">scoring.rs</a>; <a class="ext" href="https://github.com/xai-org/x-algorithm/blob/main/user-cred-v2/UserCredV2App.scala" rel="noopener">UserCredV2App.scala</a>; <a class="ext" href="https://github.com/xai-org/x-algorithm/blob/main/user-cred-v2/ValidUserInfo.scala" rel="noopener">ValidUserInfo.scala</a>; <a class="ext" href="https://github.com/xai-org/x-algorithm/blob/main/grox/flows/mm_emb/renderer_v82.py" rel="noopener">renderer_v82.py</a></dd>
 <dt>Type</dt><dd><span class="typefull">Code · Strong for the files read</span></dd>
-<dt>Certainty</dt><dd><span class="b b-medium">Medium</span></dd>
+<dt>Certainty</dt><dd><span class="b b-medium">Medium</span>; <span class="b b-unknown">Unknown</span> whether the tier has a learned effect</dd>
 <dt><span class="lbl">Our read</span></dt><dd class="inf">Don't buy Premium for a For You multiplier.</dd>
 </dl></article>
 <article class="claim" id="C11">
@@ -151,12 +151,12 @@
 </dl></article>
 <article class="claim" id="C14">
 <div class="head"><a class="id" href="claims.html#C14">C14</a><span class="t">Code</span></div>
-<p class="stmt">No author account-age logic in ranking. Accounts younger than 72 hours are dropped from non-followers' notifications only for recipients who enabled that filter.</p>
+<p class="stmt">No explicit account-age rule in ranking. Accounts younger than 72 hours are dropped from non-followers' notifications only for recipients who enabled that filter. <span class="lbl upd">Updated 4 Dec 2026</span> The post-embedding renderer writes the author's join date into what X's content model reads; there is no explicit rule, but a learned effect can't be ruled out.</p>
 <dl>
-<dt>Source</dt><dd><a class="ext" href="https://github.com/xai-org/x-algorithm/blob/main/visibility-filtering/hydration/decode/author.rs#L123-L128" rel="noopener">author.rs</a>; <a class="ext" href="https://github.com/xai-org/x-algorithm/blob/main/visibility-filtering/rules/author_rules.rs#L126-L131" rel="noopener">author_rules.rs</a></dd>
+<dt>Source</dt><dd><a class="ext" href="https://github.com/xai-org/x-algorithm/blob/main/visibility-filtering/hydration/decode/author.rs#L123-L128" rel="noopener">author.rs</a>; <a class="ext" href="https://github.com/xai-org/x-algorithm/blob/main/visibility-filtering/rules/author_rules.rs#L126-L131" rel="noopener">author_rules.rs</a>; <a class="ext" href="https://github.com/xai-org/x-algorithm/blob/main/grox/flows/mm_emb/renderer_v82.py" rel="noopener">renderer_v82.py</a></dd>
 <dt>Type</dt><dd><span class="typefull">Code · Strong</span></dd>
-<dt>Certainty</dt><dd><span class="b b-high">High</span> for the code read; production overrides possible</dd>
-<dt><span class="lbl">Our read</span></dt><dd class="inf">Age is no reason to prefer an old account; hold outreach for a new account's first three days.</dd>
+<dt>Certainty</dt><dd><span class="b b-high">High</span> that no explicit rule exists; <span class="b b-unknown">Unknown</span> whether the join date has an effect; production overrides possible</dd>
+<dt><span class="lbl">Our read</span></dt><dd class="inf">Age gives no explicit advantage, so it is a weak reason to prefer an old account; hold outreach for a new account's first three days.</dd>
 </dl></article>
 <article class="claim" id="C15">
 <div class="head"><a class="id" href="claims.html#C15">C15</a><span class="t">Official</span></div>
@@ -492,7 +492,7 @@
 <dt><span class="lbl">Our read</span></dt><dd class="inf">Build in public as an informer (&quot;how we got an agent to do this&quot;), not as a revenue diary.</dd>
 </dl></article></div>
     <nav class="pager" aria-label="Previous and next page"><a class="prev" href="checklists.html"><small>Previous</small>Action checklists</a><a class="next" href="sources.html"><small>Next</small>Sources and method</a></nav>
-    <footer class="foot"><span>Last updated 3 Dec 2026. Built from the research report and the operating plan in <a href="https://github.com/3majjova/fraktal-x-strategy">the repository</a>.</span><span><a href="claims.html">All 51 claims</a> · <a href="sources.html">Sources</a></span></footer>
+    <footer class="foot"><span>Last updated 4 Dec 2026. Built from the research report and the operating plan in <a href="https://github.com/3majjova/fraktal-x-strategy">the repository</a>.</span><span><a href="claims.html">All 51 claims</a> · <a href="sources.html">Sources</a></span></footer>
   </main>
 </div>
 <script src="assets/site.js" defer></script>

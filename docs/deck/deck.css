@@ -382,3 +382,7 @@ html.reflow,html.reflow body{overflow:hidden}
 .hl.name{font-size:120px;letter-spacing:-.05em;line-height:1}
 .reflow .hl.name{font-size:48px}
 .reflow .url a.dl{font-size:12px}
+#overview .th{text-align:left;font:inherit;color:inherit;letter-spacing:normal;line-height:normal;white-space:normal}
+/* Title: a large glass mark as the backdrop */
+.title .bigmark{position:absolute;right:-40px;top:50%;width:640px;height:640px;transform:translateY(-50%);opacity:.16;z-index:0;filter:blur(.3px)}
+.reflow .title .bigmark{display:none}

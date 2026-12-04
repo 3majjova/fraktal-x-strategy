@@ -4,7 +4,7 @@ Source of truth for the "Operating plan" and "Action checklists" sections of the
 
 ## The idea in one line
 
-Replies build relationships; original posts and quote posts carry reach. X's 2026 code only lets originals and quotes travel to strangers (C3, C4), and it gives small accounts a push on each new original for its first 2 hours or 200 impressions (C5). So every founder replies every day to meet the right people, and posts a few strong originals every day to reach new ones.
+Replies build relationships; original posts and quote posts carry reach. X's 2026 code only lets originals and quotes travel to strangers (C3, C4), and it gives small accounts a push on each new original for its first 2 hours or 200 impressions (C5). So every founder replies every day to meet the right people, and posts at least one strong original every day to reach new ones.
 
 ## Who posts
 
@@ -20,24 +20,38 @@ X is the main channel for power users and AI-forward terminal users, and a weak 
 
 ## Week 1 set-up (3 to 9 December)
 
-1. **Profiles first.** Real photo, real name, a plain bio with the words people search for ("Claude", "ChatGPT", "agents", your role at Fraktal) and a link. Accounts with no photo or no confirmed email or phone get dropped from some people's notifications (H7). Fuller profiles went with faster follower growth (C33).
+1. **Profiles first.** Real photo, real name, a plain bio with the words people search for ("Claude", "ChatGPT", "agents", your role at Fraktal) and a link. Accounts with no photo or no confirmed email or phone get dropped from some people's notifications (H7). Fuller profiles went with faster follower growth (C33). {Updated 4 Dec 2026} The bio's keywords are read by X's content model too: its post-embedding renderer writes the author's bio into what the model reads (C10).
 2. **Pinned post.** An original: what Fraktal does, with a short demo clip.
-3. **Premium, in X's order (C19).** Finish the profile, then don't change photo, name or handle for more than 3 days, verify a phone number, then subscribe to Premium ($8 a month on web). X lead first, then every founder who replies daily. Buy it for reply placement, higher daily limits and analytics, not for feed reach: no Premium boost was found in the 2026 ranking code (one re-check pending) (C10, C18, H1). For the company account, check X's Premium Business and Organizations pages before buying (open question).
+3. **Premium, in X's order (C19).** Finish the profile, then don't change photo, name or handle for more than 3 days, verify a phone number, then subscribe to Premium ($8 a month on web). X lead first, then every founder who replies daily. Buy it for reply placement, higher daily limits and analytics, not for feed reach: there is no explicit Premium weight in the 2026 ranking code (C10, C18, H1). {Updated 4 Dec 2026} X's content model does read the author's subscription tier, with no explicit weight, so a learned effect can't be ruled out. For the company account, check X's Premium Business and Organizations pages before buying (open question).
 4. **A new account's first 72 hours** go to set-up, following and listening, not outreach. Accounts younger than 72 hours are hidden from some people's notifications (C14).
 5. **Reply list.** Build a private X List of accounts to reply under. Seeds: the 42 accounts on Luka's audience pages plus AINews's public list of 544 AI accounts (C40). Validate the seeds first: sample about 200 followers per seed through the X API (about $84) and keep the ones whose followers fit our ICP (Week 1 test).
 6. **Follow on purpose.** A small, ICP-dense set; follow back followers who fit; never mass-follow or follow-churn. X caps follows at 400 a day and bans aggressive following (C21, C22, H2).
 7. **Under the Hood.** Each founder checks X's Under the Hood page for labels on their account (open question, weekly).
 8. **Pre-register** the baseline and the three main tests (see Measurement) in a dated document before the data comes in (C44).
 
-## Every day, every founder
+## The daily routine: 15 conscious minutes
 
-Never a dark day; never a dark week. Weeks without posts underperformed in the largest dataset (C30). The number below is a starting point that our own data will adjust (H3).
+{Updated 4 Dec 2026} Never a dark day; never a dark week. Weeks without posts underperformed in the largest dataset, and per-post engagement did not rise with volume (C30). So Nick, Luka and Bojan keep a short daily habit, and Jovan and the company account carry the volume. The numbers are a starting point that our own data will adjust (H3).
+
+**Nick, Luka and Bojan: 15 conscious minutes a day, async**
 
 | What | How much | Why |
 |---|---|---|
-| Substantive replies under posts from the reply list | 8 to 12 (Luka's number) | Replies put a small account in front of the exact people in a conversation; they reach strangers only under the post they answer (C3, C20). |
-| Original posts or quote posts | 1 to 3, at least 1, spaced hours apart | Only originals and quotes reach strangers (C3, C4). Each extra post from one author in the same feed refresh is discounted (C9). |
-| Answer comments on your own posts | Every substantive one, inside the post's first 2 hours | The push window is 2 hours and a post's For You life is 48 hours (C5, C8). Replies from the followed account were the strongest reason people stayed followed (C32). |
+| Original post or quote post, in your own words | 1 a day | Only originals and quotes reach strangers (C3, C4). |
+| Thoughtful replies under posts from the reply list | 3 to 5 a day | Replies put a small account in front of the exact people in a conversation; they reach strangers only under the post they answer (C3, C20). Above 250,000 followers a model scores every reply, so quality beats volume (C11). |
+| Answer comments on your own posts | Every substantive one, inside the post's first 2 hours when you can | The push window is 2 hours and a post's For You life is 48 hours (C5, C8). Replies from the followed account were the strongest reason people stayed followed (C32). |
+
+**Jovan and the company account carry the volume**
+
+| Account | Job |
+|---|---|
+| Jovan (X lead) | The reply system: 8 to 12 substantive replies from the reply list. 1 to 3 originals or quotes, spaced hours apart (C9). Answer comments, check Spaces search, log the day. |
+| Company account | Launches, release notes, the download link and quotes of the founders' best posts, in its own words (C22, C50). |
+
+**When to post**
+- Post originals 15:00–17:00 Belgrade time, which is 9–11 a.m. US Eastern in winter (Our call).
+- Stay around for the next 2 hours when you can, to answer comments while the push lasts (C5, H4).
+- The vendor data on best times disagrees, so other windows stay a test (C42).
 
 **Reply rules**
 - Mix target sizes: a few accounts above 250,000 followers, most between 10,000 and 250,000 (Our call, from C11). Above 250,000, a Grok model scores every reply and a zero sticks; new accounts have no exemption (C11).
@@ -71,6 +85,20 @@ Practical value spread as well as awe and nearly as well as anger in the best-kn
 - Jovan: "From the first screen to the first agent in under two minutes" walk-throughs, and design breakdowns of how the agents ask before anything goes out.
 
 **Avoid:** hostility toward any group (C36), off-topic promotion to strangers (the biggest weights are penalties: report −234, mute −58.8, not interested −55.72, C2), links in the main post (C23), identical posts across accounts (C22), anything that reads as scraping people's data (Treg's People API film drew more quote posts than reposts, most calling it doxxing, per Luka's teardown).
+
+## Practitioner tactics (anecdotal)
+
+{Updated 4 Dec 2026} **Anecdotal: one practitioner's playbook, via Luka's research; numbers self-reported, not verified by us.** Rob Hallam (SuperX) and Dickie Bush describe how they grew on X. None of this is graded evidence; we use it as tests, not rules.
+
+- **A story to follow.** Pin a goal with a number and the stakes, so people have a reason to come back. Four shapes: a failure, a bet, a journey with a number, a before-and-after.
+- **Sequences.** Entertain, then teach, then show the result, then invite.
+- **Outliers.** Study posts that did at least 5× their author's usual views, from accounts a bit ahead of you.
+- **Repackage what worked** with a new hook.
+- **Test short ideas** and expand the ones that get real replies (Dickie Bush).
+
+Self-reported, we couldn't verify it: Rob Hallam says a meme got 7.4M views and 1 customer, while a feature post got 17k views and about 20 customers. His claim that video got 10× the reach of text conflicts with Buffer's 2026 data and X's code, where video is weighted 0 (C1, C41), so it stays a test.
+
+Sources: [Rob Hallam on Starter Story](https://www.youtube.com/watch?v=VYT-ip21P08), [Rob Hallam's 90-day plan interview](https://www.youtube.com/watch?v=F6yp_7a_R7w), [Rob Hallam: How to actually grow on X](https://robhallam.beehiiv.com/p/how-to-actually-grow-on-x), [Dickie Bush interview](https://www.youtube.com/watch?v=jSmentSQsxA).
 
 ## Same-day news lane
 
@@ -123,22 +151,22 @@ Spaces are a relationship tool and a source of clips until our data says more. N
 
 **Jovan (X lead)**
 - This week: decide new vs dormant account; set up profile; wait 3 days, then Premium; build the private reply List; run the seed validation; write the follower-classification rules; pre-register the baseline and tests.
-- Every day: 8 to 12 replies, 1 to 3 originals or quotes, answer comments within 2 hours, check Spaces search, log the day.
+- Every day: 8 to 12 replies; 1 to 3 originals or quotes; post originals 15:00–17:00 Belgrade; answer comments within 2 hours; check Spaces search; log the day.
 - Every week: one Downloads walk-through (from download day), speak in one Space, Friday review of block medians, Under the Hood check, param.rs diff.
 
 **Luka (CEO)**
 - This week: profile check; Premium in X's order; first Trust episode; start the reply routine.
-- Every day: 8 to 12 replies, at least 1 original or quote, answer comments within 2 hours.
+- Every day: 1 original or quote, in your own words; 3 to 5 thoughtful replies from the reply list; answer the comments on your posts; post originals 15:00–17:00 Belgrade and stay around for 2 hours when you can.
 - Every week: one Trust episode; speak in one Space; join the Friday review.
 
 **Nick (product)**
 - This week: profile check; Premium; first "how I run seven businesses" walk-through.
-- Every day: 8 to 12 replies, at least 1 original or quote, answer comments within 2 hours.
+- Every day: 1 original or quote, in your own words; 3 to 5 thoughtful replies from the reply list; answer the comments on your posts; post originals 15:00–17:00 Belgrade and stay around for 2 hours when you can.
 - Every week: one usage post with real numbers or a real failure; speak in one Space; book Space guests and partners.
 
 **Bojan (CTO)**
 - This week: profile check; Premium; first Views clip; first skill or blueprint people can copy.
-- Every day: 8 to 12 replies, at least 1 original or quote, answer comments within 2 hours.
+- Every day: 1 original or quote, in your own words; 3 to 5 thoughtful replies from the reply list; answer the comments on your posts; post originals 15:00–17:00 Belgrade and stay around for 2 hours when you can.
 - Every week: two Views clips (with Jovan); one usable artifact; speak in one Space.
 
 **Company account**
