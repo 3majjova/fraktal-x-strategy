@@ -62,11 +62,12 @@ function shell(slug, body, { lede, description } = {}) {
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="index.html"><img src="${LOGO}" alt="" width="26" height="26"><span>Fraktal on X</span></a>
+  <a class="decklink" href="deck/">Deck</a>
   <span class="stamp">Last updated ${UPDATED}</span>
   <details class="menu"><summary>Menu</summary><div class="drop"><nav aria-label="Site">${navList(slug)}</nav></div></details>
 </header>
 <div class="layout">
-  <aside class="side"><nav aria-label="Site">${navList(slug)}</nav>
+  <aside class="side"><nav aria-label="Site">${navList(slug)}<a class="deck-side" href="deck/"><span class="n">▶</span><span>Deck</span></a></nav>
     <div class="side-note">Every claim links to <a href="claims.html">its graded entry</a> and its source. Labels marked <span class="lbl">Our read</span> are our inference.</div>
   </aside>
   <main id="main">
@@ -601,6 +602,8 @@ fs.copyFileSync(path.join(ROOT, 'src/site.css'), path.join(OUT, 'assets/site.css
 fs.copyFileSync(path.join(ROOT, 'src/site.js'), path.join(OUT, 'assets/site.js'));
 fs.copyFileSync(path.join(ROOT, 'src/favicon.svg'), path.join(OUT, 'assets/favicon.svg'));
 for (const f of fs.readdirSync(path.join(ROOT, 'src/fonts'))) fs.copyFileSync(path.join(ROOT, 'src/fonts', f), path.join(OUT, 'assets/fonts', f));
+// The presentation deck is hand-written in src/deck/ and served at deck/.
+fs.cpSync(path.join(ROOT, 'src/deck'), path.join(OUT, 'deck'), { recursive: true });
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 console.log('Built', Object.keys(pages).length, 'pages into docs/');
 console.log('Removed repeated heading sentences:', dedupeHeadings.removed);
